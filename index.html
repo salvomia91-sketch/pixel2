@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pixel Inspector (1 click)</title>
+<style>
+  body{font:14px system-ui,Segoe UI,Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.45}
+  input,button{font:inherit;padding:10px 12px;border:1px solid #ccc;border-radius:8px}
+  button{background:#111;color:#fff;border-color:#111;cursor:pointer}
+  .row{display:flex;gap:8px}
+</style>
+<h1>Pixel Inspector (1 click)</h1>
+<p>Incolla l’URL pubblico e premi Apri.</p>
+<div class="row">
+  <input id="u" style="flex:1" placeholder="https://www.tuodominio.it/landing">
+  <button onclick="go()">Apri con Inspector</button>
+</div>
+<p id="lnk"></p>
+<script>
+function go(){
+  const v = document.getElementById('u').value.trim();
+  if(!/^https?:\/\//i.test(v)){ alert('Inserisci un URL completo (https://...)'); return; }
+  const link = '/api/run?u=' + encodeURIComponent(v);
+  document.getElementById('lnk').innerHTML = '<a href="'+link+'">'+link+'</a>';
+  location.href = link;
+}
+</script>
